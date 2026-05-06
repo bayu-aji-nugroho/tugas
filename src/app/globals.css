@@ -1,0 +1,262 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka+One&family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — Light Mode (default)
+   ============================================================ */
+:root {
+  /* Brand Colors */
+  --primary: #0040A1;
+  --primary-container: #0056D2;
+  --primary-dark: #00307A;
+  --primary-fixed: #DAE2FF;
+
+  /* Surfaces (Light) */
+  --bg-main: #FFFFFF;
+  --surface-low: #F8FAFC;
+  --surface-high: #F1F5F9;
+
+  /* Text & Outline (Light) */
+  --on-surface: #0F172A;
+  --on-surface-muted: #475569;
+  --outline: #94A3B8;
+
+  /* Glass (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(0, 64, 161, 0.1);
+  --glass-shadow: rgba(0, 64, 161, 0.04);
+
+  /* Legacy aliases for compat */
+  --bg-surface: rgba(250, 248, 255, 0.92);
+
+  /* Scrollbar */
+  --scrollbar-thumb: #c4c6d8;
+  --scrollbar-hover: #a8aac0;
+}
+
+/* ============================================================
+   DESIGN TOKENS — Dark Mode
+   ============================================================ */
+.dark {
+  /* Brand Colors */
+  --primary: #0040A1;
+  --primary-container: #0056D2;
+  --primary-dark: #00307A;
+  --primary-fixed: #DAE2FF;
+
+  /* Surfaces (Dark) */
+  --bg-main: #07080F;
+  --surface-low: #0D0F1A;
+  --surface-high: #1A1D2C;
+
+  /* Text & Outline (Dark) */
+  --on-surface: #F2F4FF;
+  --on-surface-muted: #B0B3C8;
+  --outline: #545878;
+
+  /* Glass (Dark) */
+  --glass-bg: rgba(13, 15, 26, 0.82);
+  --glass-border: rgba(84, 88, 120, 0.3);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
+
+  /* Legacy aliases */
+  --bg-surface: rgba(13, 15, 26, 0.88);
+
+  /* Scrollbar */
+  --scrollbar-thumb: #2a2d40;
+  --scrollbar-hover: #3a3d55;
+}
+
+/* ============================================================
+   BASE RESETS
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-main);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Nunito", "Fredoka", sans-serif;
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  color: var(--on-surface);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Fredoka", sans-serif;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+/* ============================================================
+   GLASSMORPHISM UTILITIES
+   ============================================================ */
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 16px var(--glass-shadow);
+}
+
+/* Surface utilities */
+.surface-low {
+  background-color: var(--surface-low);
+}
+
+.surface-high {
+  background-color: var(--surface-high);
+}
+
+/* ============================================================
+   ANIMATED BACKGROUND BLOBS
+   ============================================================ */
+.bg-blob {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.10;
+}
+
+.dark .bg-blob {
+  opacity: 0.06;
+}
+
+.blob-1 {
+  background: radial-gradient(circle, #0056D2 0%, transparent 70%);
+  top: -120px;
+  right: -120px;
+  animation: blob-float 22s infinite alternate;
+}
+
+.blob-2 {
+  background: radial-gradient(circle, #0040A1 0%, transparent 70%);
+  bottom: -160px;
+  left: -160px;
+  width: 500px;
+  height: 500px;
+  animation: blob-float 28s infinite alternate-reverse;
+}
+
+.blob-3 {
+  background: radial-gradient(circle, #DAE2FF 0%, transparent 70%);
+  top: 40%;
+  right: 15%;
+  width: 350px;
+  height: 350px;
+  animation: blob-float 19s infinite alternate;
+}
+
+@keyframes blob-float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(40px, -60px) scale(1.08);
+  }
+
+  66% {
+    transform: translate(-25px, 30px) scale(0.92);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ============================================================
+   TEXT GRADIENT UTILITY
+   ============================================================ */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   BUTTON PREMIUM EFFECT
+   ============================================================ */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-premium::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(255, 255, 255, 0.15),
+      rgba(255, 255, 255, 0));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.btn-premium:hover::after {
+  opacity: 1;
+}
+
+/* ============================================================
+   NO SCROLLBAR UTILITY
+   ============================================================ */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
